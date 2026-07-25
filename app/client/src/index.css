@@ -1,0 +1,215 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary-50: oklch(0.96 0.02 270);
+  --color-primary-100: oklch(0.92 0.04 270);
+  --color-primary-200: oklch(0.85 0.08 270);
+  --color-primary-300: oklch(0.75 0.12 270);
+  --color-primary-400: oklch(0.65 0.17 270);
+  --color-primary-500: oklch(0.55 0.22 270);
+  --color-primary-600: oklch(0.48 0.22 270);
+  --color-primary-700: oklch(0.40 0.19 270);
+  --color-primary-800: oklch(0.32 0.15 270);
+  --color-primary-900: oklch(0.24 0.11 270);
+
+  /* Swapped surface colors for clean light theme behavior */
+  --color-surface-50: oklch(0.12 0.008 260);    /* Used for dark text/elements */
+  --color-surface-100: oklch(0.15 0.01 260);    /* Title/Primary text */
+  --color-surface-200: oklch(0.25 0.01 260);    /* Body text */
+  --color-surface-300: oklch(0.38 0.01 260);    /* Secondary text / labels */
+  --color-surface-400: oklch(0.50 0.01 260);    /* Muted/Borders */
+  --color-surface-500: oklch(0.60 0.01 260);    /* Placeholders/Subtext */
+  --color-surface-600: oklch(0.78 0.008 260);   /* Secondary actions bg */
+  --color-surface-700: oklch(0.88 0.006 260);   /* Light borders / hover bg */
+  --color-surface-800: oklch(0.93 0.004 260);   /* Table header / Card bg */
+  --color-surface-900: oklch(0.965 0.003 260);  /* Header bg / Input bg */
+  --color-surface-950: oklch(0.985 0.002 260);  /* Base body background */
+
+  /* Darker status colors for better contrast on light background */
+  --color-success-400: oklch(0.52 0.16 145);
+  --color-success-500: oklch(0.44 0.15 145);
+  --color-success-600: oklch(0.38 0.14 145);
+
+  --color-danger-400: oklch(0.52 0.18 20);
+  --color-danger-500: oklch(0.45 0.18 20);
+  --color-danger-600: oklch(0.38 0.16 20);
+
+  --color-warning-400: oklch(0.58 0.15 80);
+  --color-warning-500: oklch(0.50 0.14 80);
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+}
+
+/* ─── Base Styles ──────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: linear-gradient(135deg, oklch(0.985 0.005 270) 0%, oklch(0.965 0.010 260) 50%, oklch(0.985 0.005 270) 100%);
+  color: var(--color-surface-200);
+  min-height: 100vh;
+}
+
+/* ─── Scrollbar ────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-700);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-surface-600);
+}
+
+/* ─── Glass Utilities ──────────────────────────────────────── */
+
+.glass {
+  background: oklch(1 0 0 / 0.75);
+  backdrop-filter: blur(20px) saturate(1.3);
+  border: 1px solid oklch(0 0 0 / 0.07);
+}
+
+.glass-card {
+  background: oklch(1 0 0 / 0.55);
+  backdrop-filter: blur(16px) saturate(1.2);
+  border: 1px solid oklch(0 0 0 / 0.05);
+  border-radius: var(--radius-2xl);
+  box-shadow: 0 8px 30px oklch(0 0 0 / 0.02);
+  transition: all 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.glass-card:hover {
+  background: oklch(1 0 0 / 0.75);
+  border-color: oklch(0 0 0 / 0.12);
+  box-shadow: 0 20px 40px oklch(0 0 0 / 0.05),
+              0 0 0 1px oklch(0 0 0 / 0.01);
+  transform: translateY(-3px);
+}
+
+/* ─── WebKit Form Select Option Override ───────────────────── */
+
+select option {
+  background-color: white !important;
+  color: var(--color-surface-100) !important;
+}
+
+/* ─── Custom Tailwind Class Overrides for Light Theme ──────── */
+
+.bg-white\/5 {
+  background-color: oklch(0 0 0 / 0.035) !important;
+}
+
+.bg-white\/10 {
+  background-color: oklch(0 0 0 / 0.06) !important;
+}
+
+.hover\:bg-white\/10:hover {
+  background-color: oklch(0 0 0 / 0.08) !important;
+}
+
+.hover\:bg-white\/\[0\.03\]:hover {
+  background-color: oklch(0 0 0 / 0.035) !important;
+}
+
+.border-white\/5 {
+  border-color: oklch(0 0 0 / 0.06) !important;
+}
+
+.border-white\/10 {
+  border-color: oklch(0 0 0 / 0.09) !important;
+}
+
+.divide-white\/5 > * + * {
+  border-color: oklch(0 0 0 / 0.06) !important;
+}
+
+/* ─── Animations ───────────────────────────────────────────── */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 oklch(0.55 0.22 270 / 0.4); }
+  50% { box-shadow: 0 0 0 8px oklch(0.55 0.22 270 / 0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* ─── Stagger children ─────────────────────────────────────── */
+
+.stagger-children > *:nth-child(1) { animation-delay: 0.03s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.06s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.09s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.12s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.15s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.18s; }
+.stagger-children > *:nth-child(7) { animation-delay: 0.21s; }
+.stagger-children > *:nth-child(8) { animation-delay: 0.24s; }
+.stagger-children > *:nth-child(9) { animation-delay: 0.27s; }
+.stagger-children > *:nth-child(10) { animation-delay: 0.30s; }
+
+/* ─── Focus States ─────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+}
+
+/* ─── Selection ────────────────────────────────────────────── */
+
+::selection {
+  background: oklch(0.55 0.22 270 / 0.15);
+  color: var(--color-primary-900);
+}
